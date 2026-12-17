@@ -1,6 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
-import { RotateCcw, ExternalLink, Bot } from 'lucide-react';
+import { RotateCcw, ExternalLink } from 'lucide-react';
 
 export interface RevisionItem {
   platform: string;
@@ -74,12 +73,6 @@ export function RevisionQueue({ items }: { items: RevisionItem[] }) {
                   </span>
                 ))}
               </div>
-              <Link
-                href={`/reviewer?problem=${encodeURIComponent(item.title)}&platform=${encodeURIComponent(item.platform)}`}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#00EA64] hover:underline"
-              >
-                <Bot className="h-3 w-3" /> Review my approach
-              </Link>
             </li>
           ))}
         </ul>

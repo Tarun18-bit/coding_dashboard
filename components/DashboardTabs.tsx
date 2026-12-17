@@ -11,7 +11,6 @@ import {
   Flame, 
   Activity, 
   TrendingUp, 
-  Bot, 
   Sparkles, 
   ArrowRight, 
   Zap, 
@@ -317,13 +316,6 @@ export function DashboardTabs({
                   Recent Problem Submissions
                 </h3>
               </div>
-              <Link
-                href="/reviewer"
-                className="inline-flex items-center gap-1.5 text-xs text-[#00EA64] hover:underline font-mono"
-              >
-                <span>Analyze Code</span>
-                <ArrowRight className="h-3 w-3" />
-              </Link>
             </div>
 
             {stats.recentSubmissions.length === 0 ? (
@@ -337,8 +329,7 @@ export function DashboardTabs({
                       <th className="py-3 px-4">Challenge</th>
                       <th className="py-3 px-4">Verdict</th>
                       <th className="py-3 px-4">Tags</th>
-                      <th className="py-3 px-4 text-right">Date</th>
-                      <th className="py-3 px-4 text-right rounded-r-lg">Review</th>
+                      <th className="py-3 px-4 text-right rounded-r-lg">Date</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[rgba(148,163,184,0.08)]">
@@ -378,15 +369,6 @@ export function DashboardTabs({
                         </td>
                         <td className="py-3 px-4 text-right font-mono text-xs text-[#64748B]">
                           <LocalTime iso={sub.submittedAt} />
-                        </td>
-                        <td className="py-3 px-4 text-right">
-                          <Link
-                            href={`/reviewer?problem=${encodeURIComponent(sub.title)}&platform=${encodeURIComponent(sub.platform)}`}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#00EA64] hover:underline"
-                          >
-                            <Bot className="h-3 w-3" />
-                            <span>Inspect</span>
-                          </Link>
                         </td>
                       </tr>
                     ))}

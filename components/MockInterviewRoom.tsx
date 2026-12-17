@@ -22,7 +22,6 @@ import {
   Clock,
   Play,
   RotateCcw,
-  Sparkles,
   HelpCircle,
   CheckCircle2,
   XCircle,
@@ -38,7 +37,6 @@ import {
   Building2,
   Target,
 } from 'lucide-react';
-import Link from 'next/link';
 
 /** Renders the light markdown used in question text: `code` and **bold**. */
 function renderInline(text: string): React.ReactNode {
@@ -298,20 +296,6 @@ export const MockInterviewRoom: React.FC = () => {
     else if (calculatedScore >= 75) setVerdict('Hire');
     else if (calculatedScore >= 55) setVerdict('Lean Hire');
     else setVerdict('No Hire');
-
-    try {
-      sessionStorage.setItem(
-        'dashcode_mock_review',
-        JSON.stringify({
-          code,
-          language,
-          title: currentQuestion.title,
-          company: currentQuestion.company,
-        })
-      );
-    } catch {
-      // ignore storage error
-    }
 
     setScreen('scorecard');
   };
@@ -929,14 +913,6 @@ export const MockInterviewRoom: React.FC = () => {
             <RotateCcw className="h-4 w-4" />
             <span>Retake Another Interview</span>
           </button>
-
-          <Link
-            href="/reviewer?from=mock"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2563EB] px-6 py-3 text-xs font-bold text-white transition hover:scale-105"
-          >
-            <Sparkles className="h-4 w-4" />
-            <span>Analyze Code in AI Reviewer</span>
-          </Link>
         </div>
       </div>
     </div>

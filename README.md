@@ -1,6 +1,6 @@
 # 🚀 DashCode: Coding Progress Dashboard
 
-A full-stack competitive programming and interview-prep dashboard. Track your **Codeforces**, **LeetCode** and **CodeChef** progress in one place, practise timed mock interviews with a real code runner, and get AI code reviews and coaching.
+A full-stack competitive programming and interview-prep dashboard. Track your **Codeforces**, **LeetCode** and **CodeChef** progress in one place, practise timed mock interviews with a real code runner, and get AI coaching.
 
 **Live:** [coding-dashboard-two.vercel.app](https://coding-dashboard-two.vercel.app)
 
@@ -13,7 +13,6 @@ A full-stack competitive programming and interview-prep dashboard. Track your **
 - 📊 **Combined Multi-Platform Metrics**: Total solved problems and Easy/Medium/Hard breakdown across Codeforces, LeetCode and CodeChef.
 - 🧭 **Today Panel**: Streak status, your AI coach's current focus and today's top 3 problems at the top of the dashboard.
 - 🧠 **AI Coach**: Google Gemini finds your weakest topics and habits from your real synced stats and builds a 7-day plan. It may only recommend unsolved NeetCode 150 problems (checked on the server, so no invented problems or links). Falls back to a clearly labelled rule-based estimate if the AI is unavailable.
-- 🤖 **AI Solution Reviewer**: Gemini reviews your code for Big-O time and space complexity, bugs and bottlenecks, suggests an improved solution and gives 3 realistic interviewer follow-up questions.
 - ⏱️ **45-Minute Mock Interview Simulator**: Timed rounds for Google, Amazon, Meta and Microsoft with sourced questions, a progressive hint ladder, a **real test runner** (Python and TypeScript run in your browser via Pyodide/Sucrase; C++ and Java run on Judge0) and a final scorecard.
 - 👥 **Private Clans**: Create a clan, share an invite code and chase a weekly problem goal together, with a member leaderboard and a feed of recent solves.
 - 📄 **1-Click ATS Resume Sheet**: Print/PDF export with your verified stats, contest ratings, topic strengths and a live profile link.
@@ -56,7 +55,7 @@ A full-stack competitive programming and interview-prep dashboard. Track your **
 
 There is no separate Express server: **Next.js runs on Node.js**, so all server code in `app/` and `lib/` executes in Node.
 
-- **API routes** (`app/api/**`): sync, account linking, profiles, clans, account deletion, AI review, AI coach and the code runner. Each request checks the login cookie and reaches Supabase with the server-only service-role key.
+- **API routes** (`app/api/**`): sync, account linking, profiles, clans, account deletion, AI coach and the code runner. Each request checks the login cookie and reaches Supabase with the server-only service-role key.
 - **Server-rendered pages**: `/dashboard`, `/leaderboard`, `/u/<username>` and others read the database and compute stats and streaks in Node before sending HTML.
 - **External calls**: Node fetches data from Codeforces, LeetCode and CodeChef, calls Google Gemini and sends C++/Java code to Judge0 (base64-encoded with Node's `Buffer`).
 - **Background work and caching**: `after()` runs syncs after the response is sent; short-lived in-memory caches and cooldowns live in the Node process.
@@ -86,7 +85,7 @@ npm install
 3. Run these files in order (each is safe to run more than once):
    1. [`supabase/schema.sql`](supabase/schema.sql): core tables
    2. [`supabase/migrations/002_clans_profiles.sql`](supabase/migrations/002_clans_profiles.sql): clans, profile fields, snapshot cleanup, indexes
-   3. [`supabase/migrations/003_usage_limits.sql`](supabase/migrations/003_usage_limits.sql): daily per-user limits (25 AI reviews, 6 AI coach reports, 40 C++/Java runs, 20 account links)
+   3. [`supabase/migrations/003_usage_limits.sql`](supabase/migrations/003_usage_limits.sql): daily per-user limits (6 AI coach reports, 40 C++/Java runs, 20 account links)
    4. [`supabase/migrations/004_hardening.sql`](supabase/migrations/004_hardening.sql): RLS on every table, revokes public-role access, scheduler extensions
 
 ### 3. Configure Environment Variables

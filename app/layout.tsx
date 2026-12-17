@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 
 const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://coding-dashboard-two.vercel.app").replace(/\/$/, "");
 const DESCRIPTION =
-  "Track your Codeforces, LeetCode and CodeChef progress in one dashboard, practise timed mock interviews with a real code runner, and get AI code reviews.";
+  "Track your Codeforces, LeetCode and CodeChef progress in one dashboard, get AI coaching on your weak spots, and practise timed mock interviews with a real code runner.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),

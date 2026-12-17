@@ -14,9 +14,7 @@ import {
   Layers,
   BookOpen,
   Award,
-  Bot,
 } from 'lucide-react';
-import Link from 'next/link';
 
 interface CuratedSheetsProps {
   initialProgress: Record<SheetType, SheetProgress>;
@@ -405,14 +403,6 @@ export const CuratedSheets: React.FC<CuratedSheetsProps> = ({ initialProgress, i
                             >
                               {problem.difficulty}
                             </span>
-                            <Link
-                              href={`/reviewer?problem=${encodeURIComponent(problem.title)}&platform=leetcode`}
-                              className="hidden sm:inline-flex items-center gap-1 rounded-xl border border-[#8B5CF6]/25 bg-[#8B5CF6]/10 px-2.5 py-1 text-xs font-semibold text-[#8B5CF6] transition hover:border-[#8B5CF6] hover:text-white"
-                              title="Inspect Complexity in AI Reviewer"
-                            >
-                              <Bot className="h-3 w-3" />
-                              <span>AI Review</span>
-                            </Link>
                             <a
                               href={problem.url}
                               target="_blank"

@@ -8,7 +8,6 @@ import {
   LayoutDashboard, 
   BookOpen, 
   Clock, 
-  Bot, 
   Users, 
   Trophy, 
   Swords, 
@@ -93,7 +92,6 @@ export function Navbar({
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/sheets', label: 'Roadmaps', icon: BookOpen },
     { href: '/mock-interview', label: 'Mock Arena', icon: Clock },
-    { href: '/reviewer', label: 'AI Reviewer', icon: Bot },
   ];
 
   const competeLinks = [

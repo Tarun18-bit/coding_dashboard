@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         <li><strong>Linked platforms:</strong> the Codeforces, LeetCode and CodeChef usernames you add, and the public data those platforms show for them (solved counts, ratings, contest history, recent accepted submissions).</li>
         <li><strong>Profile:</strong> the bio, status and GitHub/LinkedIn links you choose to add. These appear on your public profile page.</li>
         <li><strong>Clans:</strong> the clans you create or join, and your role in them.</li>
-        <li><strong>Usage counters:</strong> how many AI reviews, code runs and account links you used today, to enforce fair daily limits. Old counters are deleted.</li>
+        <li><strong>Usage counters:</strong> how many AI coach reports, code runs and account links you used today, to enforce fair daily limits. Old counters are deleted.</li>
       </ul>
 
       <h2>What is public</h2>
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
       <ul>
         <li><strong>Supabase</strong> (database and login) and <strong>Vercel</strong> (hosting).</li>
         <li><strong>Sentry</strong>: when something breaks, a technical error report (error message, page, browser type) is sent to Sentry so it can be fixed. We configure it not to include IP addresses or cookies.</li>
-        <li><strong>Google Gemini</strong>: code you submit to the AI Reviewer is sent to Google for analysis. On Google&apos;s free tier, submitted content may be used by Google to improve its products, so don&apos;t paste anything confidential.</li>
+        <li><strong>Google Gemini</strong>: your synced problem counts, topic stats and contest summary are sent to Google to generate your AI Coach report. On Google&apos;s free tier, submitted content may be used by Google to improve its products.</li>
         <li><strong>Judge0</strong>: C++ and Java code you run in mock interviews is compiled and executed on Judge0&apos;s servers. Python and TypeScript run only in your own browser.</li>
         <li><strong>Codeforces, LeetCode, CodeChef</strong>: we request your public profile data from them when your stats sync.</li>
       </ul>

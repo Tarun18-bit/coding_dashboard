@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Terminal, CheckCircle2, ArrowRight, Trophy, ShieldCheck, Target, Bot, Clock, BookOpen } from 'lucide-react';
+import { Terminal, CheckCircle2, ArrowRight, Trophy, ShieldCheck, Target, Clock, BookOpen } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -179,23 +179,6 @@ export default async function HomePage() {
             </h3>
             <p className="text-sm text-[#94A3B8] leading-relaxed">
               Practice under real 45-minute timed conditions with progressive hints, a code editor that actually runs your Python, TypeScript, C++ or Java against test cases, and a final scorecard.
-            </p>
-          </Link>
-
-          {/* Card 4 */}
-          <Link
-            href="/reviewer"
-            className="rounded-2xl border border-[rgba(148,163,184,0.14)] bg-[#0E1628] p-6 space-y-3.5 hover:border-[#00EA64]/40 transition group block"
-          >
-            <div className="h-10 w-10 rounded-xl bg-[#00EA64]/10 border border-[#00EA64]/25 flex items-center justify-center text-[#00EA64]">
-              <Bot className="h-5 w-5" />
-            </div>
-            <h3 className="text-base font-bold text-white group-hover:text-[#00EA64] transition flex items-center justify-between">
-              <span>AI code review</span>
-              <ArrowRight className="h-4 w-4 opacity-0 group-hover:opacity-100 transition-opacity text-[#00EA64]" />
-            </h3>
-            <p className="text-sm text-[#94A3B8] leading-relaxed">
-              Paste a solution and get its time and space complexity, bugs and bottlenecks, a cleaner version, and the follow-up questions an interviewer would ask.
             </p>
           </Link>
 

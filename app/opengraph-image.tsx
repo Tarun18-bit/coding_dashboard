@@ -5,7 +5,7 @@ export const alt = 'DashCode: one dashboard for your LeetCode, Codeforces and Co
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-const CHIPS = ['LeetCode · Codeforces · CodeChef', 'AI Coach', 'Timed mock interviews', 'AI code review'];
+const CHIPS = ['LeetCode · Codeforces · CodeChef', 'AI Coach', 'Timed mock interviews'];
 
 export default function Image() {
   return new ImageResponse(

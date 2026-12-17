@@ -5,7 +5,7 @@ import { supabaseAdmin, escapeLike } from '@/lib/db';
 import { getSessionUser } from '@/lib/auth';
 import { problemUrl } from '@/lib/problem-links';
 import Link from 'next/link';
-import { ArrowLeft, ExternalLink, Bot, Trophy, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Trophy, CheckCircle2 } from 'lucide-react';
 import { RatingChart } from '@/components/RatingChart';
 import { Navbar } from '@/components/Navbar';
 
@@ -273,7 +273,6 @@ export default async function PlatformDetailPage({ params, searchParams }: Platf
                     <th className="py-3 px-3.5 rounded-l-xl">Problem</th>
                     <th className="py-3 px-3.5">Verdict</th>
                     <th className="py-3 px-3.5">Tags</th>
-                    <th className="py-3 px-3.5 text-center">AI Review</th>
                     <th className="py-3 px-3.5 text-right rounded-r-xl">Date</th>
                   </tr>
                 </thead>
@@ -312,15 +311,6 @@ export default async function PlatformDetailPage({ params, searchParams }: Platf
                               #{tag}
                             </span>
                           ))}
-                        </td>
-                        <td className="py-3 px-3.5 text-center">
-                          <Link
-                            href={`/reviewer?problem=${encodeURIComponent(s.title)}&platform=${encodeURIComponent(account.platform)}`}
-                            className="inline-flex items-center gap-1 rounded-lg border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 px-2 py-0.5 text-[11px] font-mono font-bold text-[#8B5CF6] hover:bg-[#8B5CF6] hover:text-white transition"
-                          >
-                            <Bot className="h-3 w-3" />
-                            <span>Inspect</span>
-                          </Link>
                         </td>
                         <td className="py-3 px-3.5 text-right font-mono text-xs text-[#64748B]">
                           <LocalTime iso={s.submitted_at} />
